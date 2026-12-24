@@ -1,0 +1,18 @@
+name: W31 Consumer
+on:
+  workflow_run:
+    workflows: ["W31 CI Check"]
+    types: [completed]
+jobs:
+  log-name:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log workflow_run properties
+        env:
+          WFR_NAME: ${{ github.event.workflow_run.name }}
+          WFR_TITLE: ${{ github.event.workflow_run.display_title }}
+          WFR_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          echo "workflow_run.name=$WFR_NAME"
+          echo "workflow_run.display_title=$WFR_TITLE"
+          echo "workflow_run.head_branch=$WFR_BRANCH"
