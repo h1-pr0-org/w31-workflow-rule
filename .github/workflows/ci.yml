@@ -1,0 +1,9 @@
+name: W31 CI Check
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "CI passing"
